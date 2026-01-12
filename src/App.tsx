@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import Hash from "./pages/Hash";
+import HashPage from "./pages/Hash";
 
 export default function App() {
   return (
@@ -9,7 +9,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/hash" element={<Hash />} />
+          <Route path="/hash" element={<HashPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
