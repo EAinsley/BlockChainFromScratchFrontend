@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import HashPage from "./pages/Hash";
+import BlockPage from "./pages/Block";
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/hash" element={<HashPage />} />
+          <Route path="/block" element={<BlockPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

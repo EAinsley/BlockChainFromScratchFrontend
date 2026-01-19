@@ -12,6 +12,12 @@ export default function Layout() {
           <Button color="inherit" component={Link} to="/hash">
             Hash
           </Button>
+          <Button color="inherit" component={Link} to="/block">
+            Block
+          </Button>
+          <Button color="inherit" component={Link} to="/block">
+            Chain
+          </Button>
         </Toolbar>
       </AppBar>
 
