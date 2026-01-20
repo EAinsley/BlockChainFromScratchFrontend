@@ -15,7 +15,7 @@ export default function Layout() {
           <Button color="inherit" component={Link} to="/block">
             Block
           </Button>
-          <Button color="inherit" component={Link} to="/block">
+          <Button color="inherit" component={Link} to="/blockchain">
             Chain
           </Button>
         </Toolbar>
