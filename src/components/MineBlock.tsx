@@ -29,11 +29,11 @@ export default function MineBlock({
   });
 
   const debouncedInput = useDebounce(data, 400);
-  const { hash, status } = useFetcher(debouncedInput, "/blockchain/hash");
+  const { data : hash, status } = useFetcher(debouncedInput, "/blockchain/hash");
 
   const hashValid = useMemo(() => {
-    if (!hash) return undefined;
-    return hash.startsWith("0".repeat(target));
+    if (!hash.valid) return false;
+    return hash.valid;
   }, [hash, target]);
 
   return (
@@ -72,7 +72,7 @@ export default function MineBlock({
         variant="body2"
         sx={{ fontFamily: "monospace", wordBreak: "break-all" }}
       >
-        Hash: {hash || "Waiting..."}
+        Hash: {hash.hash || "Waiting..."}
       </Typography>
       <Button
         variant="contained"

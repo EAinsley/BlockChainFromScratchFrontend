@@ -7,7 +7,7 @@ import { useFetcher } from "../hooks/useFetcher";
 export default function BlockPage() {
   const [input, setInput] = useState({ index: 0, nonce: 0, data: "" });
   const debouncedInput = useDebounce(input, 400);
-  const { hash, status } = useFetcher(debouncedInput, "/block");
+  const { data, status } = useFetcher(debouncedInput, "/block");
 
   return (
     <Box sx={{ maxWidth: 800, mx: "auto", mt: 4 }}>
@@ -42,7 +42,7 @@ export default function BlockPage() {
         onChange={(e) => setInput({ ...input, data: e.target.value })}
       />
 
-      <StatusBox hash={hash} status={status} />
+      <StatusBox hash={data.hash} status={status} />
     </Box>
   );
 }

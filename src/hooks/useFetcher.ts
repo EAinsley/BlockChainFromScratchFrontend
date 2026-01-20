@@ -5,7 +5,7 @@ import { API_BASE_URL } from "../config";
 export type HashStatus = "idle" | "loading" | "done" | "error";
 
 export function useFetcher<T>(input: T | null, url: string) {
-  const [hash, setHash] = useState("");
+  const [data, setData] = useState({});
   const [status, setStatus] = useState<HashStatus>("idle");
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export function useFetcher<T>(input: T | null, url: string) {
       !input ||
       Object.values(input).every((v) => v === "" || v === 0 || v === null)
     ) {
-      setHash("");
+      setData(data);
       setStatus("idle");
       return;
     }
@@ -30,10 +30,10 @@ export function useFetcher<T>(input: T | null, url: string) {
         if (!res.ok) throw new Error("Network error");
 
         const data = await res.json();
-        setHash(data.hash);
+        setData(data);
         setStatus("done");
       } catch {
-        setHash("error");
+        setData({ hash: "error" });
         setStatus("error");
       }
     };
@@ -41,5 +41,5 @@ export function useFetcher<T>(input: T | null, url: string) {
     fetchHash();
   }, [input]);
 
-  return { hash, status };
+  return { data, status };
 }

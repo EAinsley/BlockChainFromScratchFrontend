@@ -7,7 +7,7 @@ import { useFetcher } from "../hooks/useFetcher";
 export default function HashPage() {
   const [input, setInput] = useState({ data: "" });
   const debouncedInput = useDebounce(input, 400);
-  const { hash, status } = useFetcher(debouncedInput, "/hash");
+  const { data, status } = useFetcher(debouncedInput, "/hash");
 
   return (
     <Box sx={{ maxWidth: 800, mx: "auto", mt: 4 }}>
@@ -24,7 +24,7 @@ export default function HashPage() {
         onChange={(e) => setInput({ data: e.target.value })}
       />
 
-      <StatusBox hash={hash} status={status} />
+      <StatusBox hash={data.hash} status={status} />
     </Box>
   );
 }

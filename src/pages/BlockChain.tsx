@@ -19,19 +19,18 @@ export default function BlockchainPage() {
     fetchChain();
   }, []);
 
-  const handleMine = async (
+  const handleMine = (
     payload: string,
     nonce: number,
     index: number,
     prev_hash: string,
   ) => {
-    await fetch(`${API_BASE_URL}/blockchain`, {
+    fetch(`${API_BASE_URL}/blockchain`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ payload, nonce, index, prev_hash }),
-    });
+    }).then(() => window.location.reload())
     // TODO: Now it's reload the whole page, but I want it only refresh the blocks.
-    window.location.reload();
   };
 
   return (
